@@ -575,6 +575,12 @@ $2^{61} - 1$ mod の Rolling Hash です。
 
 [2-CNF の充足可能性判定と解の復元](docs/two_sat.md)。
 
+## Max Flow
+
+`#include "kyopro/mf_graph.hpp"`
+
+[最大流と最小カット](docs/mf_graph.md)。
+
 ## Cycle Detection
 
 ```cpp
