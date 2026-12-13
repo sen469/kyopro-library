@@ -581,6 +581,12 @@ $2^{61} - 1$ mod の Rolling Hash です。
 
 [最大流と最小カット](docs/mf_graph.md)。
 
+## Min Cost Flow
+
+`#include "kyopro/mcf_graph.hpp"`
+
+[最小費用流と費用曲線](docs/mcf_graph.md)。
+
 ## Cycle Detection
 
 ```cpp

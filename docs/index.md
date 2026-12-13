@@ -54,6 +54,7 @@ C++ 用ライブラリの API・制約・計算量・使用例。
 | [SCC Graph](scc_graph.md) | 有向グラフの強連結成分分解 |
 | [2-SAT](two_sat.md) | 2-CNF の充足可能性判定と解の復元 |
 | [Max Flow](mf_graph.md) | 最大流と最小カット |
+| [Min Cost Flow](mcf_graph.md) | 最小費用流と費用曲線 |
 | [Cycle Detection](cycle_detection.md) | 閉路検出 |
 | [Hamiltonian Path / Cycle](hamiltonian.md) | ハミルトン路・閉路の探索と復元 |
 | [Eulerian Path / Cycle](eulerian.md) | オイラー路・閉路の頂点列と辺 ID 列 |

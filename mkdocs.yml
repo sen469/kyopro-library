@@ -101,6 +101,7 @@ nav:
       - SCC Graph: scc_graph.md
       - 2-SAT: two_sat.md
       - Max Flow: mf_graph.md
+      - Min Cost Flow: mcf_graph.md
       - Cycle Detection: cycle_detection.md
       - Hamiltonian Path / Cycle: hamiltonian.md
       - Eulerian Path / Cycle: eulerian.md
@@ -186,6 +187,7 @@ nav:
           - SCC Graph: explanations/scc_graph.md
           - 2-SAT: explanations/two_sat.md
           - Max Flow: explanations/mf_graph.md
+          - Min Cost Flow: explanations/mcf_graph.md
           - Cycle Detection: explanations/cycle_detection.md
           - Hamiltonian Path / Cycle: explanations/hamiltonian.md
           - Eulerian Path / Cycle: explanations/eulerian.md
