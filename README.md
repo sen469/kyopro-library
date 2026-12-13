@@ -850,35 +850,43 @@ ACL の `segtree` / `lazy_segtree` に近い形式で、`op`, `e`, `f_ve`, `f_ev
 
 ## 提出用 include 展開
 
+リポジトリ直下で、セットアップなしで実行できます。
+
 ```sh
 python3 expander.py main.cpp
+make expand P=main
 python3 expander.py main.cpp -o submit.cpp
-python3 expander.py main.cpp --console
+python3 expander.py main.cpp --full
 ```
 
-`#include "lib/all"` や `#include "lib/kyopro/..."` など、リポジトリ内のローカル include を再帰的に展開します。
+`#include <all>` / `#include "all"` は使用する識別子からヘッダを選別し、依存先も展開します。
+明示した個別ヘッダは常に展開します。選別を無効にするには `--full` を指定します。
+詳細は [提出用の展開](docs/usage.md#提出用にライブラリを展開) を参照してください。
 `#include <bits/stdc++.h>` のような通常のシステム include はそのまま残し、同梱している `atcoder/...` は展開します。
 展開したヘッダの開始コメントには GitHub 上の参照 URL も出力します。
-出力先を指定しない場合は `combined.cpp` を作成します。
+出力先を指定しない場合は標準出力に出力します。
 
 ```cpp
 // begin: kyopro/binomial.hpp (https://github.com/sen469/kyopro-library/blob/main/lib/kyopro/binomial.hpp)
 ```
 
-URL を変える場合は `--github-base` または `KYOPRO_GITHUB_BASE` を指定します。
+URL を変える場合は `--github-base` を指定します。
 空文字を指定すると URL 出力を無効にできます。
 
 ## セットアップ
 
-`setup.sh` の上部にある `COMPETITIVE_PROGRAMMING_DIR` を普段使う競プロディレクトリに書き換えてから実行します。
+引数で配置先を指定します。省略時は環境変数 `COMPETITIVE_PROGRAMMING_DIR`、未設定なら `~/competitive-programming` を使います。
 
 ```sh
-./setup.sh
+./setup.sh ~/my/kyopro
 ```
 
 競プロディレクトリには `lib` へのシンボリックリンクを作り、`expander.py` と `rantes.sh` をコピーします。`generate.py` と `ans.cpp` がない場合は、ランテス用の雛形も作成します。
-一時的に別のディレクトリへ入れる場合は引数でも指定できます。
+再実行すると両スクリプトが上書きされます。既存の Makefile や解答は変更しません。
+コピーしたツールは同じ場所の `lib/` を参照します。
 
 ```sh
-./setup.sh /path/to/procon
+cd ~/my/kyopro
+python3 expander.py j.cpp
+make expand P=j  # 既存の Makefile に expand ターゲットがある場合
 ```

@@ -156,6 +156,25 @@ bash /path/to/kyopro-library/tool/rantes.sh \
 
 ## 提出用にライブラリを展開
 
+リポジトリ直下からも、別の競プロ用ディレクトリや PCH なしで実行できます。
+
+```sh
+python3 expander.py main.cpp
+make expand P=main
+```
+
+どちらも標準出力に展開します。`P` には拡張子付きのパスも指定できます。
+スクリプトの位置から同梱の `lib` を探索するため、別の場所から直接
+`python3 /path/to/kyopro-library/tool/expander.py main.cpp` としても使えます。
+
+`#include <all>` と `#include "all"` では、コード中の識別子と各ヘッダの宣言を照合し、
+必要な自作・ACL ヘッダと依存先を再帰的に展開します。明示した個別ヘッダや
+`#include <atcoder/all>` は選別しません。
+選別結果を `g++ -std=c++20 -fsyntax-only` で検査し、失敗時や g++ がない場合は
+標準エラーに通知して全展開します。全展開後のコンパイル成功は保証しません。
+識別子による推定なので、同名の変数やマクロ、オーバーロードなどで過不足が生じる場合は
+`--full` を指定してください。
+
 検証が終わったら、作業フォルダで解答とライブラリを1ファイルにまとめます。
 
 ```sh
@@ -178,6 +197,7 @@ g++ -std=c++17 -O2 -Wall -Wextra submit.cpp -o submit
 
 | オプション | 用途 |
 | --- | --- |
+| `--full` | 自動選別と構文チェックを省き、全展開する |
 | `-o submit.cpp` | 出力ファイルを指定 |
 | `--console` または `-c` | ファイルを作らず標準出力へ出す |
 | `--library-dir /path/to/library/lib` | ライブラリの場所を指定。既定はツール配置先から見た同梱lib |

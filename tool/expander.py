@@ -2,6 +2,7 @@
 
 import argparse
 import re
+import subprocess
 import sys
 from logging import basicConfig
 from pathlib import Path
@@ -18,6 +19,62 @@ LIBRARY_PATHS = [
 INCLUDE_RE = re.compile(r'^(\s*)#\s*include\s*([<"])([^>"]+)([>"])\s*(?://.*)?$')
 
 
+# Ignore comments and literals, including raw strings, when looking for names.
+NON_CODE = re.compile(
+    r'//[^\n]*|/\*.*?\*/|R"([^\s()\\]{0,16})\(.*?\)\1"|'
+    r'"(?:\\.|[^"\\])*"|(?<!\w)\'(?:\\.|[^\'\\])*\'', re.S
+)
+
+
+def public_names(header: Path) -> set[str]:
+    """Index namespace-level declarations in the library's header style."""
+    names = set()
+    private = False
+    for line in header.read_text().splitlines():
+        if line.startswith("namespace internal {"):
+            private = True
+        if line.startswith("}  // namespace internal"):
+            private = False
+        if private or not line or line[0].isspace():
+            continue
+        line = re.sub(r"^template\s*<.*>\s+(?=struct |class |using )", "", line)
+        decl = re.match(r"(?:class|struct|enum class|using|namespace)\s+(\w+)", line)
+        if decl and decl[1] == "geometry":
+            # Its nested names (line, distance, ...) are not in kyopro directly.
+            return {"geometry"}
+        func = re.match(r"[\w:<>, &*]+\s+(\w+)\s*\(", line)
+        if decl and decl[1] not in ("kyopro", "atcoder", "internal"):
+            names.add(decl[1])
+        elif func and func[1] != "swap":
+            names.add(func[1])
+    return names
+
+
+def used_names(code: str, ns: str, imports: set[str]) -> set[str]:
+    # Resolve common namespace aliases and distinguish e.g. the two segtrees.
+    aliases = {ns}
+    for alias, target in re.findall(r"\bnamespace\s+(\w+)\s*=\s*(?:::)?(\w+)\s*;", code):
+        if target in aliases:
+            aliases.add(alias)
+    names = set()
+    for qualifier, name in re.findall(r"(?:(\w+)\s*::\s*)?(\w+)", code):
+        if qualifier in aliases or (not qualifier and imports & aliases):
+            names.add(name)
+    return names
+
+
+def syntax_ok(code: str) -> bool:
+    try:
+        result = subprocess.run(
+            ["g++", "-std=c++20", "-fsyntax-only", "-x", "c++", "-"],
+            input=code, text=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+            timeout=15,
+        )
+        return result.returncode == 0
+    except (OSError, subprocess.TimeoutExpired):
+        return False
+
+
 class Expander:
     def __init__(
         self,
@@ -32,6 +89,7 @@ class Expander:
             if include_dir not in self.include_dirs:
                 self.include_dirs.append(include_dir)
         self.expanded: set[Path] = set()
+        self.selection: Optional[dict[Path, list[str]]] = None
         self.ignore_paths = {p.resolve() for p in ignore_paths} if ignore_paths else set()
         self.github_base_url = github_base_url.rstrip("/") if github_base_url else None
         self.github_roots = []
@@ -71,6 +129,51 @@ class Expander:
 
         return None
 
+    def expand(self, source: Path, origname: Optional[str], full: bool) -> str:
+        # First expand explicit includes only, so local helper headers count too.
+        self.selection = None if full else {}
+        lines = self.expand_file(source, origname)
+        if not self.selection:
+            return "".join(lines)
+
+        code = NON_CODE.sub(" ", "".join(lines))
+        imports = set(re.findall(r"\busing\s+namespace\s+(?:::)?(\w+)", code))
+        for umbrella in self.selection:
+            self.selection[umbrella] = self.select_headers(umbrella, code, imports)
+        self.expanded.clear()
+        selected = "".join(self.expand_file(source, origname))
+        if syntax_ok(selected):
+            return selected
+
+        print("expander.py: selection check failed; expanding all headers", file=sys.stderr)
+        self.selection = None
+        self.expanded.clear()
+        return "".join(self.expand_file(source, origname))
+
+    def select_headers(self, umbrella: Path, code: str, imports: set[str]) -> list[str]:
+        lines = []
+        for ns in ("atcoder", "kyopro"):
+            names = used_names(code, ns, imports)
+            manifest = umbrella.parent / "atcoder/all" if ns == "atcoder" else umbrella
+            if not manifest.is_file():
+                continue
+            found = False
+            for line in manifest.read_text().splitlines(keepends=True):
+                match = INCLUDE_RE.match(line.rstrip("\n"))
+                if not match or not match[3].startswith(ns + "/"):
+                    continue
+                header = self.resolve_include(match[3], manifest.parent, match[2] == '"')
+                if not header:
+                    continue
+                if ns == "atcoder" and not header.suffix:
+                    header = header.with_suffix(".hpp")
+                if header.is_file() and names & public_names(header):
+                    lines.append(line.rstrip("\n") + "\n")
+                    found = True
+            if not found and re.search(r"\b" + ns + r"\b", code):
+                lines.append(f"namespace {ns} {{}}\n")
+        return lines
+
     def expand_file(self, path: Path, origname: Optional[str] = None) -> list[str]:
         path = path.resolve()
         result = []
@@ -80,6 +183,10 @@ class Expander:
             result.append(f'#line 1 "{source_name}"\n')
 
         lines = path.read_text().splitlines(keepends=True)
+        if (self.selection is not None and path.name == "all"
+                and (path.parent / "kyopro").is_dir()
+                and any('kyopro/' in line for line in lines)):
+            lines = self.selection.setdefault(path, [])
         for lineno, line in enumerate(lines, 1):
             match = INCLUDE_RE.match(line.rstrip("\n"))
             if not match:
@@ -123,6 +230,7 @@ def parse_args() -> argparse.Namespace:
         description="Expand kyopro-library and bundled ACL includes for submission."
     )
     parser.add_argument("source", type=Path, help="source file")
+    parser.add_argument("--full", action="store_true", help="expand all headers without selection")
     parser.add_argument(
         "-c",
         "--console",
@@ -173,7 +281,13 @@ def main() -> int:
         print(f"expander.py: source file not found: {source}", file=sys.stderr)
         return 1
 
-    library_dirs = [directory.resolve() for directory in (args.lib or []) + LIBRARY_PATHS]
+    script_dir = Path(__file__).resolve().parent
+    local_lib = script_dir / "lib"
+    if not local_lib.is_dir() and script_dir.name == "tool":
+        local_lib = script_dir.parent / "lib"
+    paths = [*(args.lib or []), local_lib, *LIBRARY_PATHS, Path.cwd() / "lib", source.parent / "lib"]
+    library_dirs = list(dict.fromkeys(p.expanduser().resolve() for p in paths
+                                      if p.expanduser().is_dir()))
     for directory in args.lib or []:
         if not directory.is_dir():
             print(f"expander.py: library directory not found: {directory}", file=sys.stderr)
@@ -190,7 +304,7 @@ def main() -> int:
     github_roots = [(directory, "lib") for directory in library_dirs
                     if (directory / "kyopro").is_dir() and (directory / "atcoder").is_dir()]
     expander = Expander(include_dirs, ignore_paths, github_base_url, github_roots)
-    expanded = "".join(expander.expand_file(source, args.origname))
+    expanded = expander.expand(source, args.origname, args.full)
 
     if args.console or args.output is None:
         print(expanded, end="")

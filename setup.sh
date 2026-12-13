@@ -17,8 +17,7 @@ Usage:
 
 Installs kyopro-library into the target directory:
   - creates/updates lib -> this repository's lib symlink
-  - copies tool/expander.py
-  - copies tool/rantes.sh
+  - overwrites expander.py and rantes.sh with standalone copies from tool/
   - creates generate.py and ans.cpp templates if missing
 
 Edit COMPETITIVE_PROGRAMMING_DIR near the top of this file to make
@@ -59,6 +58,7 @@ install_copy() {
 
     cp "$src" "$dst"
     chmod +x "$dst"
+    echo "copied $(basename "$dst")"
 }
 
 install_template() {

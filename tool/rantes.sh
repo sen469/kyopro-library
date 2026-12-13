@@ -73,6 +73,10 @@ INCLUDE_FLAGS=()
 for path in "${LIBRARY_PATHS[@]}"; do
     INCLUDE_FLAGS+=(-I "$path")
 done
+script_lib="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/lib"
+if [ -f "$script_lib/all" ]; then
+    INCLUDE_FLAGS+=(-I "$script_lib")
+fi
 "$CXX" "${COMPILE_FLAGS[@]}" "${INCLUDE_FLAGS[@]}" "$source" "$@" -o "$program"
 "$CXX" "${COMPILE_FLAGS[@]}" "${INCLUDE_FLAGS[@]}" "$reference" "$@" -o "$answer"
 
