@@ -127,10 +127,12 @@ int r = seg.max_right(0, [](long long sum) { return sum <= 12; }); // 2
 ```cpp
 int seg.size() const;
 vector<S> seg.to_vec() const;
+vector<S> seg.to_vec(int l, int r) const;
 ```
 
 - `size()`: 論理的な列の長さ `n` を返す。木の内部容量ではない
 - `to_vec()`: 現在の全要素を添字順にコピーして返す。内部の埋め草は含まない
+- `to_vec(l, r)`: 半開区間 `[l, r)` の要素を添字順にコピーして返す（`0 <= l <= r <= n`）
 
 `to_vec()` の返り値を変更しても、セグ木には影響しません。
 どちらも `const` オブジェクトから呼び出せます。
@@ -138,7 +140,8 @@ vector<S> seg.to_vec() const;
 **計算量**
 
 - `size`: $O(1)$
-- `to_vec`: 時間・追加空間ともに $O(n)$
+- `to_vec()`: 時間・追加空間ともに $O(n)$
+- `to_vec(l, r)`: 時間・追加空間ともに $O(r-l)$
 
 各計算量は `op`・`e`・`f` と `S` のコピーが $O(1)$ としたものです。
 添字や範囲などの事前条件違反は `assert` で検出します。

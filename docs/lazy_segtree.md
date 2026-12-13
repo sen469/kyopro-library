@@ -161,10 +161,12 @@ int seg.min_left(int r, G g);
 ```cpp
 int seg.size() const;
 vector<S> seg.to_vec();
+vector<S> seg.to_vec(int l, int r);
 ```
 
 `size` は列の長さを返します。
-`to_vec` は遅延更新を葉まで伝播し、現在の全要素を添字順にコピーして返します。
+`to_vec()` は全要素、`to_vec(l, r)` は半開区間 `[l, r)` の要素を添字順にコピーして返します。
+範囲は `0 <= l <= r <= n` とします。
 内部の埋め草は含みません。返り値を変更しても元の木には影響しません。
 
 `to_vec` は内部の遅延状態を整理しますが、論理的な値や集約結果は変えません。
@@ -175,7 +177,8 @@ vector<S> seg.to_vec();
 **計算量**
 
 - `size`: $O(1)$
-- `to_vec`: 時間・追加空間ともに $O(n)$
+- `to_vec()`: 時間・追加空間ともに $O(n)$
+- `to_vec(l, r)`: 時間 $O(r-l+\log(n+1))$、追加空間 $O(r-l)$
 
 `to_vec` は `vector<S>` を返します。`dg(seg.to_vec())` を使うには、
 `S` 自体が `debug.hpp` で出力可能である必要があります。

@@ -82,6 +82,7 @@ void affine_test() {
                 assert(tree.get(p) == a[p]);
                 assert(tree.get(p) == acl.get(p));
             } else if (kind == 5) {
+                assert(tree.to_vec(l, r) == std::vector<S>(a.begin() + l, a.begin() + r));
                 assert(tree.to_vec() == a);
                 assert(tree.to_vec() == a);
             }
@@ -140,6 +141,13 @@ void affine_test() {
     assert(mapping_calls == 2 * (1024 - 1));
     assert(values == std::vector<S>(1024, {5, 1}));
     assert(large.all_prod() == (S{5120, 1024}));
+    large.apply(0, 1024, {1, 2});
+    mapping_calls = 0;
+    assert(large.to_vec(511, 511).empty());
+    assert(mapping_calls == 0);
+    assert(large.to_vec(511, 513) == std::vector<S>(2, {7, 1}));
+    assert(mapping_calls == 2 * 19);
+    assert(large.to_vec() == std::vector<S>(1024, {7, 1}));
 }
 
 std::string concat(std::string a, std::string b) { return a + b; }

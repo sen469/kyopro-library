@@ -59,6 +59,7 @@ int main() {
             long long expected = 0;
             for (int i = l; i < r; i++) expected += a[i];
             assert(view.prod(l, r) == expected);
+            assert(view.to_vec(l, r) == std::vector<long long>(a.begin() + l, a.begin() + r));
             assert(view.prod(l, r) == acl.prod(l, r));
             assert(view.prod(l, l) == 0);
 

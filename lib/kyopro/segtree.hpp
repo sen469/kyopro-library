@@ -83,8 +83,11 @@ public:
 
     int size() const { return n_; }
 
-    std::vector<S> to_vec() const {
-        return std::vector<S>(data_.begin() + base_, data_.begin() + base_ + n_);
+    std::vector<S> to_vec() const { return to_vec(0, n_); }
+
+    std::vector<S> to_vec(int l, int r) const {
+        assert(0 <= l && l <= r && r <= n_);
+        return std::vector<S>(data_.begin() + base_ + l, data_.begin() + base_ + r);
     }
 
     void set(int p, S x) {
