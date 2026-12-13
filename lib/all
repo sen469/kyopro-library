@@ -37,6 +37,7 @@
 #include "kyopro/hamiltonian.hpp"
 #include "kyopro/interval_heap.hpp"
 #include "kyopro/interval_set.hpp"
+#include "kyopro/string.hpp"
 #include "kyopro/kmp.hpp"
 #include "kyopro/lazy_segtree.hpp"
 #include "kyopro/lis.hpp"

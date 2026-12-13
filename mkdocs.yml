@@ -116,6 +116,7 @@ nav:
   - 文字列:
       - Aho–Corasick: aho_corasick.md
       - Rolling Hash: rolling_hash.md
+      - String: string.md
       - KMP: kmp.md
       - Manacher: manacher.md
       - Trie: trie.md
@@ -202,6 +203,7 @@ nav:
       - 文字列:
           - Aho–Corasick: explanations/aho_corasick.md
           - Rolling Hash: explanations/rolling_hash.md
+          - String: explanations/string.md
           - KMP: explanations/kmp.md
           - Manacher: explanations/manacher.md
           - Trie: explanations/trie.md

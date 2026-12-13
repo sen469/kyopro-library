@@ -491,6 +491,12 @@ ACL の `segtree` に近い形式で、`op`, `e` を渡して使います。
 詳しい使い方は [docs/aho_corasick.md](docs/aho_corasick.md)、
 実装の解説は [docs/explanations/aho_corasick.md](docs/explanations/aho_corasick.md) を参照してください。
 
+## String
+
+`#include "kyopro/string.hpp"`
+
+[接尾辞配列・LCP 配列・Z アルゴリズム](docs/string.md)。
+
 ## KMP
 
 ```cpp
