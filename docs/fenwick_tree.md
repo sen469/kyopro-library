@@ -15,6 +15,8 @@ fw.add(4, 7);
 fw.add(0, -1);
 cout << fw.sum(0, 5) << '\n'; // 9
 cout << fw.sum(4, 5) << '\n'; // 7
+cout << fw.get(0) << '\n';    // 2
+auto a = fw.to_vec();         // {2, 0, 0, 0, 7}
 ```
 
 ## コンストラクタ
@@ -30,6 +32,15 @@ kyopro::fenwick_tree<T> fw(int n);
 GCC / Clang の128ビット整数にも対応します。
 
 **計算量**: 時間・空間ともに $O(n)$。
+
+## 配列の取得
+
+| 関数 | 戻り値 | 計算量 |
+| --- | --- | --- |
+| `int size() const` | 配列の長さ | $O(1)$ |
+| `T get(int p) const` | `a[p]`（`0 <= p < n`） | $O(\log(n+1))$ |
+| `std::vector<T> to_vec() const` | 現在の配列のコピー | $O(n)$ |
+| `std::vector<T> to_vec(int l, int r) const` | 半開区間 `[l, r)` のコピー（`0 <= l <= r <= n`） | $O(r-l+\log(n+1))$ |
 
 ## add
 

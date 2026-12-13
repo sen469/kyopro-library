@@ -28,6 +28,14 @@ void random_test() {
             Accumulator expected = Accumulator(0);
             for (int i = l; i < r; i++) expected += values[i];
             const auto& view = tree;
+            assert(view.size() == n);
+            auto snapshot = view.to_vec();
+            assert(view.to_vec(l, r) == std::vector<T>(snapshot.begin() + l, snapshot.begin() + r));
+            assert(snapshot.size() == values.size());
+            for (int i = 0; i < n; ++i) {
+                assert(view.get(i) == T(values[i]));
+                assert(snapshot[i] == T(values[i]));
+            }
             assert(view.sum(l, r) == T(expected));
             assert(view.sum(l, r) == acl.sum(l, r));
             assert(view.sum(l, l) == T(0));
@@ -40,6 +48,8 @@ void random_test() {
 
 int main() {
     const kyopro::fenwick_tree<long long> empty;
+    assert(empty.size() == 0);
+    assert(empty.to_vec().empty());
     assert(empty.sum(0, 0) == 0);
     kyopro::fenwick_tree<long long> tree(5);
     assert(tree.sum(0, 5) == 0);
@@ -77,6 +87,8 @@ int main() {
             for (int r = l; r <= 3; r++) assert(fw.sum(l, r) == acl.sum(l, r));
         }
         assert(fw.sum(0, 2) == -2);
+        assert(fw.get(1) == maximum);
+        assert(fw.to_vec() == std::vector<int>({maximum, maximum, minimum}));
         assert(fw.sum(0, 3) == maximum - 1);
     }
     {
