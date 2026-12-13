@@ -28,7 +28,6 @@ class lazy_segtree {
     std::size_t base_ = 1;
     std::vector<S> data_;
     std::vector<F> lazy_;
-    std::vector<unsigned char> pending_;
 
     void initialize() {
         while (base_ < static_cast<std::size_t>(n_)) {
@@ -37,7 +36,6 @@ class lazy_segtree {
         }
         data_.assign(2 * base_, e());
         lazy_.assign(base_, id());
-        pending_.assign(base_, 0);
     }
 
     void pull(std::size_t v) { data_[v] = op(data_[v * 2], data_[v * 2 + 1]); }
@@ -46,46 +44,26 @@ class lazy_segtree {
         data_[v] = mapping(f, data_[v]);
         if (v < base_) {
             // composition(f, g) means f after g, as in ACL.
-            lazy_[v] = pending_[v] ? composition(f, lazy_[v]) : f;
-            pending_[v] = 1;
+            lazy_[v] = composition(f, lazy_[v]);
         }
     }
 
     void push(std::size_t v) {
-        if (!pending_[v]) return;
         apply_node(v * 2, lazy_[v]);
         apply_node(v * 2 + 1, lazy_[v]);
         lazy_[v] = id();
-        pending_[v] = 0;
     }
 
     void push_path(std::size_t leaf) {
         for (int shift = height_; shift > 0; shift--) push(leaf >> shift);
     }
 
-    S range_prod(std::size_t v, std::size_t left, std::size_t right,
-                 std::size_t first, std::size_t last) {
-        if (last <= left || right <= first) return e();
-        if (first <= left && right <= last) return data_[v];
-        push(v);
-        std::size_t middle = left + (right - left) / 2;
-        S prefix = range_prod(v * 2, left, middle, first, last);
-        S suffix = range_prod(v * 2 + 1, middle, right, first, last);
-        return op(prefix, suffix);
-    }
-
-    void range_apply(std::size_t v, std::size_t left, std::size_t right,
-                     std::size_t first, std::size_t last, const F& f) {
-        if (last <= left || right <= first) return;
-        if (first <= left && right <= last) {
-            apply_node(v, f);
-            return;
+    // Only partially covered ancestors need to propagate their actions.
+    void push_boundaries(std::size_t l, std::size_t r) {
+        for (int h = height_; h > 0; --h) {
+            if ((l >> h << h) != l) push(l >> h);
+            if ((r >> h << h) != r) push((r - 1) >> h);
         }
-        push(v);
-        std::size_t middle = left + (right - left) / 2;
-        range_apply(v * 2, left, middle, first, last, f);
-        range_apply(v * 2 + 1, middle, right, first, last, f);
-        pull(v);
     }
 
     template <class G>
@@ -180,20 +158,41 @@ public:
     S prod(int l, int r) {
         assert(0 <= l && l <= r && r <= n_);
         if (l == r) return e();
-        return range_prod(1, 0, base_, l, r);
+        std::size_t a = base_ + l, b = base_ + r;
+        push_boundaries(a, b);
+        S left = e(), right = e();
+        while (a < b) {
+            if (a & 1) left = op(left, data_[a++]);
+            if (b & 1) right = op(data_[--b], right);
+            a >>= 1;
+            b >>= 1;
+        }
+        return op(left, right);
     }
 
     S all_prod() const { return data_[1]; }
 
     void apply(int p, F f) {
         assert(0 <= p && p < n_);
-        range_apply(1, 0, base_, p, p + 1, f);
+        std::size_t v = base_ + p;
+        push_path(v);
+        apply_node(v, f);
+        while (v > 1) pull(v >>= 1);
     }
 
     void apply(int l, int r, F f) {
         assert(0 <= l && l <= r && r <= n_);
         if (l == r) return;
-        range_apply(1, 0, base_, l, r, f);
+        const std::size_t left = base_ + l, right = base_ + r;
+        push_boundaries(left, right);
+        for (std::size_t a = left, b = right; a < b; a >>= 1, b >>= 1) {
+            if (a & 1) apply_node(a++, f);
+            if (b & 1) apply_node(--b, f);
+        }
+        for (int h = 1; h <= height_; ++h) {
+            if ((left >> h << h) != left) pull(left >> h);
+            if ((right >> h << h) != right) pull((right - 1) >> h);
+        }
     }
 
     template <bool (*g)(S)>

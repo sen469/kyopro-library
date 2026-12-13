@@ -4,6 +4,10 @@
 #include "kyopro/convolution.hpp"
 
 int main() {
+    // A small NTT prime, using all 256 available roots.
+    std::vector<int> ones(128, 1);
+    auto triangle = kyopro::convolution<257>(ones, ones);
+    for (int i = 0; i < 255; ++i) assert(triangle[i] == std::min(i + 1, 255 - i));
     using mint = kyopro::modint998244353;
     std::mt19937 rng(469);
     for (int n : {0, 1, 31, 32, 33, 64, 65, 257}) {

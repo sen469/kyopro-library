@@ -4,6 +4,11 @@
 #include "kyopro/string.hpp"
 
 int main() {
+    std::string bytes;
+    for (int i = 0; i < 256; ++i) bytes += static_cast<char>((i * 37) % 256);
+    auto indices = kyopro::suffix_array(bytes);
+    for (int i = 0; i < 256; ++i)
+        assert(static_cast<unsigned char>(bytes[indices[i]]) == i);
     std::mt19937 rng(469);
     for (int n = 0; n < 150; ++n) {
         for (int alphabet : {1, 2, 5, 26}) {

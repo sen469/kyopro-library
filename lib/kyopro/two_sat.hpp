@@ -30,10 +30,7 @@ public:
     }
 
     bool satisfiable() {
-        auto groups = graph_.scc();
-        std::vector<int> id(2 * answer_.size());
-        for (int k = 0; k < int(groups.size()); ++k)
-            for (int v : groups[k]) id[v] = k;
+        auto id = graph_.scc_ids().second;
         for (int i = 0; i < int(answer_.size()); ++i) {
             int no = id[2 * i], yes = id[2 * i + 1];
             if (no == yes) return false;

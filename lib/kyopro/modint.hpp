@@ -12,18 +12,30 @@ template <int M>
 struct fixed_modulus {
     static_assert(M > 0);
     static constexpr int mod() { return M; }
+protected:
+    static unsigned reduce(unsigned long long x) { return x % M; }
 };
 
 template <int Id>
 struct variable_modulus {
 private:
     inline static int modulus = 998244353;
+    inline static unsigned long long reciprocal = ~0ULL / 998244353 + 1;
+
+protected:
+    static unsigned reduce(unsigned long long x) {
+        // Barrett: the estimated quotient is exact or one too large.
+        unsigned long long q = (static_cast<unsigned __int128>(x) * reciprocal) >> 64;
+        unsigned long long product = q * modulus;
+        return static_cast<unsigned>(x - product + (x < product ? modulus : 0));
+    }
 
 public:
     static int mod() { return modulus; }
     static void set_mod(int m) {
         assert(m > 0);
         modulus = m;
+        reciprocal = ~0ULL / m + 1;
     }
 };
 
@@ -63,7 +75,7 @@ public:
         return *this;
     }
     mint& operator*=(mint b) {
-        value_ = 1ULL * value_ * b.value_ % mod();
+        value_ = Policy::reduce(1ULL * value_ * b.value_);
         return *this;
     }
     mint& operator/=(mint b) { return *this *= b.inv(); }

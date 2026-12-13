@@ -4,6 +4,13 @@
 #include "atcoder/mincostflow"
 
 int main() {
+    {
+        kyopro::mcf_graph<int, long long> wide(3);
+        auto max = std::numeric_limits<long long>::max();
+        wide.add_edge(0, 1, 1, max - 1);
+        wide.add_edge(1, 2, 1, 1);
+        assert(wide.flow(0, 2) == std::make_pair(1, max));
+    }
     std::mt19937 rng(469);
     for (int n = 2; n < 12; ++n) {
         for (int trial = 0; trial < 100; ++trial) {
