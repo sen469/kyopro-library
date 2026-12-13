@@ -165,6 +165,18 @@ ACL の `lazy_segtree` に近い形式で、`op`, `e`, `mapping`, `composition`,
 詳しい使い方は [docs/dynamic_range_kth.md](docs/dynamic_range_kth.md)、
 実装の解説は [docs/explanations/dynamic_range_kth.md](docs/explanations/dynamic_range_kth.md) を参照してください。
 
+## Fenwick Tree
+
+```cpp
+#include "kyopro/fenwick_tree.hpp"
+```
+
+ACL と同じ `add(p, x)`・`sum(l, r)` で、点加算と半開区間の和を $O(\log n)$ で求めます。
+整数型と `modint` に対応します。
+
+詳しい使い方は [docs/fenwick_tree.md](docs/fenwick_tree.md)、
+実装の解説は [docs/explanations/fenwick_tree.md](docs/explanations/fenwick_tree.md) を参照してください。
+
 ## Segtree
 
 ```cpp
