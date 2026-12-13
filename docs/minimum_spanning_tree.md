@@ -105,7 +105,7 @@ mst_result<T> g.build() const;
 - 追加空間 $O(n+m)$
 - 上記は `T` の比較・加算・コピーが定数時間の場合
 
-内部の連結判定には同梱ACLの `atcoder::dsu` を使用します。
+内部の連結判定には [kyopro::dsu](dsu.md) を使用します。
 
 ## グラフ情報
 

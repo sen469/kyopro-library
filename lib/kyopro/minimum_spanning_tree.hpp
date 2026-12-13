@@ -8,7 +8,7 @@
 #include <tuple>
 #include <vector>
 
-#include <atcoder/dsu>
+#include "kyopro/dsu.hpp"
 
 namespace kyopro {
 
@@ -69,7 +69,7 @@ public:
             return a < b;
         });
 
-        atcoder::dsu uf(n_);
+        dsu uf(n_);
         mst_result<T> result{T(0), {}, n_};
         result.edge_ids.reserve(std::min(m, n_ == 0 ? 0 : n_ - 1));
         for (int id : order) {

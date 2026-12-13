@@ -4,7 +4,7 @@
 各ページでは、基本原理、内部データ、処理の流れと不変条件、計算量の根拠、改造時の注意点、改造後の確認例を説明します。
 引数・戻り値・制約などの API 仕様は、対応する使用法ページを参照してください。
 
-対象は `lib/kyopro/` の全57ライブラリと、同梱 ACL の公開12ライブラリです。
+対象は `lib/kyopro/` の全58ライブラリと、同梱 ACL の公開12ライブラリです。
 解説はこのリポジトリの実装に対応しており、同名の一般的なアルゴリズムと実装方法が異なる場合もあります。
 ローカル版にも解説と実装コードが含まれるため、オフラインで参照できます。
 
@@ -18,6 +18,7 @@
 | ライブラリ | 使用法 | 実装の解説 |
 | --- | --- | --- |
 | Convex Hull Trick | [使用法](../convex_hull_trick.md) | [解説](convex_hull_trick.md) |
+| DSU | [使用法](../dsu.md) | [解説](dsu.md) |
 | Union Find | [使用法](../union_find.md) | [解説](union_find.md) |
 | Dynamic Union Find | [使用法](../dynamic_union_find.md) | [解説](dynamic_union_find.md) |
 | Weighted Union Find | [使用法](../weighted_union_find.md) | [解説](weighted_union_find.md) |

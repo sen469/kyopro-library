@@ -215,6 +215,12 @@ ACL の `segtree` に近い形式で、`op`, `e` を渡して使います。
 
 詳しい使い方は [docs/dynamic_segtree.md](docs/dynamic_segtree.md) を参照してください。
 
+## DSU
+
+`#include "kyopro/dsu.hpp"`
+
+[辺を保存しない Union-Find](docs/dsu.md)。
+
 ## Union Find
 
 ```cpp
