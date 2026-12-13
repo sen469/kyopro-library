@@ -545,6 +545,12 @@ $2^{61} - 1$ mod の Rolling Hash です。
 
 [有向グラフの強連結成分分解](docs/scc_graph.md)。
 
+## 2-SAT
+
+`#include "kyopro/two_sat.hpp"`
+
+[2-CNF の充足可能性判定と解の復元](docs/two_sat.md)。
+
 ## Cycle Detection
 
 ```cpp

@@ -10,6 +10,7 @@
 #include "kyopro/bigint.hpp"
 #include "kyopro/bipartite_graph.hpp"
 #include "kyopro/scc_graph.hpp"
+#include "kyopro/two_sat.hpp"
 #include "kyopro/cycle_detection.hpp"
 #include "kyopro/compress.hpp"
 #include "kyopro/convex_hull_trick.hpp"

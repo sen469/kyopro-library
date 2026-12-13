@@ -51,6 +51,7 @@ C++ 用ライブラリの API・制約・計算量・使用例。
 | [Directed MST](directed_mst.md) | 根を指定した最小全域有向木 |
 | [Topological Sort](topological_sort.md) | 有向グラフのトポロジカル順序 |
 | [SCC Graph](scc_graph.md) | 有向グラフの強連結成分分解 |
+| [2-SAT](two_sat.md) | 2-CNF の充足可能性判定と解の復元 |
 | [Cycle Detection](cycle_detection.md) | 閉路検出 |
 | [Hamiltonian Path / Cycle](hamiltonian.md) | ハミルトン路・閉路の探索と復元 |
 | [Eulerian Path / Cycle](eulerian.md) | オイラー路・閉路の頂点列と辺 ID 列 |
