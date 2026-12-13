@@ -8,6 +8,17 @@
 
 namespace kyopro {
 
+constexpr long long ipow(long long x, long long n) {
+    assert(n >= 0);
+    long long result = 1;
+    while (n > 0) {
+        if (n & 1) result *= x;
+        n >>= 1;
+        if (n) x *= x;
+    }
+    return result;
+}
+
 inline long long pow_mod(long long x, long long n, int m) {
     assert(n >= 0 && m >= 1);
     x %= m;
