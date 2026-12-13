@@ -7,7 +7,7 @@
 #include <utility>
 #include <vector>
 
-#include "atcoder/convolution"
+#include "kyopro/convolution.hpp"
 
 namespace kyopro {
 
@@ -62,9 +62,9 @@ std::vector<int> arbitrary_mod_convolution(const std::vector<T>& a, const std::v
         y[i] = v;
     }
 
-    auto c1 = atcoder::convolution<MOD1>(x, y);
-    auto c2 = atcoder::convolution<MOD2>(x, y);
-    auto c3 = atcoder::convolution<MOD3>(x, y);
+    auto c1 = kyopro::convolution<MOD1>(x, y);
+    auto c2 = kyopro::convolution<MOD2>(x, y);
+    auto c3 = kyopro::convolution<MOD3>(x, y);
 
     std::vector<int> res(n + m - 1);
     for (int i = 0; i < n + m - 1; i++) {

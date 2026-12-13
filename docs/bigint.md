@@ -71,7 +71,7 @@ divmod(x, y)
 - 乗算: 小さい入力では `O(nm)`、大きい入力では `O(n log n)`
 - 除算・剰余: 小さい入力では `O(nm)`、大きい入力では Newton 逆数と NTT 乗算で高速化
 
-乗算時は 10^9 進数の内部表現を一時的に 10^3 進数へ分解し、`atcoder::convolution_ll` で正確に畳み込みます。
+乗算時は 10^9 進数の内部表現を一時的に 10^3 進数へ分解し、`kyopro::convolution_ll` で正確に畳み込みます。
 
 ## 問題
 - [Addition of Big Integers](https://judge.yosupo.jp/problem/addition_of_big_integers)

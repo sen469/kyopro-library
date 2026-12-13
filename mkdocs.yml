@@ -122,6 +122,7 @@ nav:
       - Sieve: sieve.md
       - Math: math.md
       - Modint: modint.md
+      - Convolution: convolution.md
       - Binomial: binomial.md
       - Factorial Mod: factorial_mod.md
       - Arbitrary Mod Convolution: arbitrary_mod_convolution.md
@@ -205,6 +206,7 @@ nav:
           - Sieve: explanations/sieve.md
           - Math: explanations/math.md
           - Modint: explanations/modint.md
+          - Convolution: explanations/convolution.md
           - Binomial: explanations/binomial.md
           - Factorial Mod: explanations/factorial_mod.md
           - Arbitrary Mod Convolution: explanations/arbitrary_mod_convolution.md

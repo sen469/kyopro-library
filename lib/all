@@ -8,6 +8,7 @@
 #include "kyopro/binary_trie.hpp"
 #include "kyopro/math.hpp"
 #include "kyopro/modint.hpp"
+#include "kyopro/convolution.hpp"
 #include "kyopro/binomial.hpp"
 #include "kyopro/bigint.hpp"
 #include "kyopro/bipartite_graph.hpp"

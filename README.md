@@ -406,6 +406,12 @@ ACL の `segtree` に近い形式で、`op`, `e` を渡して使います。
 
 [固定・動的な法での剰余演算](docs/modint.md)。
 
+## Convolution
+
+`#include "kyopro/convolution.hpp"`
+
+[NTT による畳み込み](docs/convolution.md)。
+
 ## Binomial
 
 ```cpp

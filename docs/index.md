@@ -83,6 +83,7 @@ C++ 用ライブラリの API・制約・計算量・使用例。
 | [Sieve](sieve.md) | 素数・素因数分解 |
 | [Math](math.md) | 整数の累乗・逆元・中国剰余定理・床関数の和 |
 | [Modint](modint.md) | 固定・動的な法での剰余演算 |
+| [Convolution](convolution.md) | NTT による畳み込み |
 | [Binomial](binomial.md) | 二項係数 |
 | [Factorial Mod](factorial_mod.md) | 素数を法とする階乗 |
 | [Arbitrary Mod Convolution](arbitrary_mod_convolution.md) | 任意の法での畳み込み |

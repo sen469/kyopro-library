@@ -10,7 +10,7 @@
 #include <type_traits>
 #include <vector>
 
-#include "atcoder/convolution"
+#include "kyopro/convolution.hpp"
 
 namespace kyopro {
 
@@ -125,7 +125,7 @@ private:
     static std::vector<int> multiply_abs_fft(const std::vector<int>& a, const std::vector<int>& b) {
         auto x = split_to_fft_digits(a);
         auto y = split_to_fft_digits(b);
-        auto z = atcoder::convolution_ll(x, y);
+        auto z = kyopro::convolution_ll(x, y);
 
         long long carry = 0;
         for (std::size_t i = 0; i < z.size(); i++) {
