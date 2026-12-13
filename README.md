@@ -148,7 +148,7 @@ g++ -std=c++17 -O2 -Wall -Wextra -Ilib test/implicit_treap_test.cpp
 ```
 
 ACL の `lazy_segtree` に近い形式で、`op`, `e`, `mapping`, `composition`, `id` を渡して使います。
-`insert`, `erase`, `reverse`, `apply`, `prod`, `get`, `set`, `to_vector` が使えます。
+`insert`, `erase`, `reverse`, `apply`, `prod`, `get`, `set`, `to_vec` が使えます。
 
 詳しい使い方は [docs/implicit_treap.md](docs/implicit_treap.md) を参照してください。
 
@@ -384,7 +384,7 @@ ACL の `segtree` に近い形式で、`op`, `e` を渡して使います。
 ```
 
 重複を許す平衡二分探索木です。
-`insert`, `erase`, `count`, `contains`, `lower_bound`, `upper_bound`, `kth`, `order_of_key`, `to_vector` が使えます。
+`insert`, `erase`, `count`, `contains`, `lower_bound`, `upper_bound`, `kth`, `order_of_key`, `to_vec` が使えます。
 
 詳しい使い方は [docs/balanced_binary_search_tree.md](docs/balanced_binary_search_tree.md) を参照してください。
 

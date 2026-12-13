@@ -68,7 +68,12 @@ int main() {
 
         assert(t.size() == (int)ms.size());
         assert(t.empty() == ms.empty());
-        assert(t.to_vector() == multiset_to_vector(ms));
+        auto values = multiset_to_vector(ms);
+        const auto& view = t;
+        assert(view.to_vec() == values);
+        int l = rng() % (t.size() + 1), r = rng() % (t.size() + 1);
+        if (r < l) swap(l, r);
+        assert(view.to_vec(l, r) == decltype(values)(values.begin() + l, values.begin() + r));
     }
 
 
@@ -80,7 +85,7 @@ int main() {
     assert(iter_test.end() - iter_test.begin() == iter_test.size());
 
     kyopro::balanced_binary_search_tree<int> copied = t;
-    assert(copied.to_vector() == t.to_vector());
+    assert(copied.to_vec() == t.to_vec());
     copied.insert(12345);
     assert(copied.size() == t.size() + 1);
 

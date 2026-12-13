@@ -228,18 +228,21 @@ optional<T> s.max();
 
 - ならし $O(\log n)$
 
-## to_vector
+## to_vec
 
 ```cpp
-vector<T> s.to_vector();
+vector<T> s.to_vec() const;
+vector<T> s.to_vec(int l, int r) const;
 ```
 
-現在の要素を昇順に並べた `vector` を返します。
-重複する値は個数分含まれます。
+`to_vec()` は全要素を比較関数の順にコピーして返します。
+`to_vec(l, r)` は半開区間 `[l, r)` のみを返します（`0 <= l <= r <= size()`）。
+添字は `kth` と同じ 0 始まりの順位で、重複も個別に数えます。
 
 **計算量**
 
-- $O(n)$
+- 全体: $O(n)$
+- 区間: 期待 $O(r-l+\log(n+1))$
 
 ## clear
 

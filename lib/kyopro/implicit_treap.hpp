@@ -167,13 +167,13 @@ private:
         update(t);
     }
 
-    static void enumerate(node* t, std::vector<S>& res) {
-        if (!t) return;
+    static void enumerate(node* t, int offset, int l, int r, std::vector<S>& res) {
+        if (!t || r <= offset || offset + t->size <= l) return;
         push(t);
-        enumerate(t->left, res);
-        res.push_back(t->val);
-        enumerate(t->right, res);
-        update(t);
+        int pos = offset + size(t->left);
+        enumerate(t->left, offset, l, r, res);
+        if (l <= pos && pos < r) res.push_back(t->val);
+        enumerate(t->right, pos + 1, l, r, res);
     }
 
     template <class G>
@@ -372,10 +372,13 @@ public:
         root = merge(a, c);
     }
 
-    std::vector<S> to_vector() {
+    std::vector<S> to_vec() { return to_vec(0, size()); }
+
+    std::vector<S> to_vec(int l, int r) {
+        assert(0 <= l && l <= r && r <= size());
         std::vector<S> res;
-        res.reserve(size());
-        enumerate(root, res);
+        res.reserve(r - l);
+        if (l < r) enumerate(root, 0, l, r, res);
         return res;
     }
 

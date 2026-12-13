@@ -41,7 +41,13 @@ long long sum_vector(const vector<long long>& v, int l, int r) {
 void check(treap& t, const vector<long long>& v) {
     assert(t.size() == (int)v.size());
     assert(t.all_prod().sum == sum_vector(v, 0, (int)v.size()));
-    vector<S> got = t.to_vector();
+    static mt19937 range_rng(469);
+    int l = range_rng() % (t.size() + 1), r = range_rng() % (t.size() + 1);
+    if (r < l) swap(l, r);
+    auto part = t.to_vec(l, r);
+    assert((int)part.size() == r - l);
+    for (int i = l; i < r; ++i) assert(part[i - l].sum == v[i]);
+    vector<S> got = t.to_vec();
     assert(got.size() == v.size());
     for (int i = 0; i < (int)v.size(); i++) {
         assert(got[i].sum == v[i]);
@@ -145,6 +151,8 @@ int main() {
     string_treap st(vector<string>{"a", "b", "c", "d"});
     assert(st.prod(0, 4) == "abcd");
     st.reverse(1, 4);
+    assert(st.to_vec(1, 3) == vector<string>({"d", "c"}));
+    assert(st.to_vec() == vector<string>({"a", "d", "c", "b"}));
     assert(st.prod(0, 4) == "adcb");
     st.reverse(0, 4);
     assert(st.prod(0, 4) == "bcda");

@@ -310,17 +310,20 @@ void a.erase(int l, int r);
 - `pop_front()`, `pop_back()`: ならし $O(\log n)$
 - `erase(l, r)`: ならし $O(\log n + (r - l))$
 
-## to_vector
+## to_vec
 
 ```cpp
-vector<S> a.to_vector();
+vector<S> a.to_vec();
+vector<S> a.to_vec(int l, int r);
 ```
 
-現在の列を `vector<S>` として返します。
+`to_vec()` は全要素を現在の列の順にコピーして返します。
+`to_vec(l, r)` は半開区間 `[l, r)` のみを返します（`0 <= l <= r <= size()`）。
 
 **計算量**
 
-- $O(n)$
+- 全体: $O(n)$
+- 区間: 期待 $O(r-l+\log(n+1))$
 
 ## clear
 
@@ -387,7 +390,7 @@ int main() {
     a.insert(2, {100, 1});     // [1, 4, 100, 13, 12]
     cout << a.erase(3).sum << '\n';    // 13
 
-    for (S x : a.to_vector()) {
+    for (S x : a.to_vec()) {
         cout << x.sum << ' ';
     }
     cout << '\n';              // 1 4 100 12

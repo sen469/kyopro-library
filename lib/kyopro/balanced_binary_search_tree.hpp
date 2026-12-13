@@ -188,11 +188,13 @@ private:
         return kth(t->right, k - left_size - t->count);
     }
 
-    void enumerate(node* t, std::vector<T>& res) const {
-        if (!t) return;
-        enumerate(t->left, res);
-        for (int i = 0; i < t->count; i++) res.push_back(t->key);
-        enumerate(t->right, res);
+    static void enumerate(node* t, int offset, int l, int r, std::vector<T>& res) {
+        if (!t || r <= offset || offset + t->size <= l) return;
+        int pos = offset + size(t->left);
+        enumerate(t->left, offset, l, r, res);
+        int end = pos + t->count;
+        for (int i = pos < l ? l : pos; i < end && i < r; ++i) res.push_back(t->key);
+        enumerate(t->right, end, l, r, res);
     }
 
 public:
@@ -499,10 +501,13 @@ public:
         return t->key;
     }
 
-    std::vector<T> to_vector() const {
+    std::vector<T> to_vec() const { return to_vec(0, size()); }
+
+    std::vector<T> to_vec(int l, int r) const {
+        assert(0 <= l && l <= r && r <= size());
         std::vector<T> res;
-        res.reserve(size());
-        enumerate(root, res);
+        res.reserve(r - l);
+        if (l < r) enumerate(root, 0, l, r, res);
         return res;
     }
 
