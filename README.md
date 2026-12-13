@@ -400,6 +400,12 @@ ACL の `segtree` に近い形式で、`op`, `e` を渡して使います。
 
 [整数の累乗・逆元・中国剰余定理・床関数の和](docs/math.md)。
 
+## Modint
+
+`#include "kyopro/modint.hpp"`
+
+[固定・動的な法での剰余演算](docs/modint.md)。
+
 ## Binomial
 
 ```cpp

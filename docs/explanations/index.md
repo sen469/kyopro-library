@@ -4,7 +4,7 @@
 各ページでは、基本原理、内部データ、処理の流れと不変条件、計算量の根拠、改造時の注意点、改造後の確認例を説明します。
 引数・戻り値・制約などの API 仕様は、対応する使用法ページを参照してください。
 
-対象は `lib/kyopro/` の全59ライブラリと、同梱 ACL の公開12ライブラリです。
+対象は `lib/kyopro/` の全60ライブラリと、同梱 ACL の公開12ライブラリです。
 解説はこのリポジトリの実装に対応しており、同名の一般的なアルゴリズムと実装方法が異なる場合もあります。
 ローカル版にも解説と実装コードが含まれるため、オフラインで参照できます。
 
@@ -79,6 +79,7 @@
 | --- | --- | --- |
 | Sieve | [使用法](../sieve.md) | [解説](sieve.md) |
 | Math | [使用法](../math.md) | [解説](math.md) |
+| Modint | [使用法](../modint.md) | [解説](modint.md) |
 | Binomial | [使用法](../binomial.md) | [解説](binomial.md) |
 | Factorial Mod | [使用法](../factorial_mod.md) | [解説](factorial_mod.md) |
 | Arbitrary Mod Convolution | [使用法](../arbitrary_mod_convolution.md) | [解説](arbitrary_mod_convolution.md) |
