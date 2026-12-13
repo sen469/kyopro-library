@@ -97,6 +97,7 @@ nav:
       - Minimum Spanning Tree: minimum_spanning_tree.md
       - Directed MST: directed_mst.md
       - Topological Sort: topological_sort.md
+      - SCC Graph: scc_graph.md
       - Cycle Detection: cycle_detection.md
       - Hamiltonian Path / Cycle: hamiltonian.md
       - Eulerian Path / Cycle: eulerian.md
@@ -175,6 +176,7 @@ nav:
           - Minimum Spanning Tree: explanations/minimum_spanning_tree.md
           - Directed MST: explanations/directed_mst.md
           - Topological Sort: explanations/topological_sort.md
+          - SCC Graph: explanations/scc_graph.md
           - Cycle Detection: explanations/cycle_detection.md
           - Hamiltonian Path / Cycle: explanations/hamiltonian.md
           - Eulerian Path / Cycle: explanations/eulerian.md

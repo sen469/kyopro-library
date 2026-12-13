@@ -539,6 +539,12 @@ $2^{61} - 1$ mod の Rolling Hash です。
 
 詳しい使い方は [docs/bipartite_graph.md](docs/bipartite_graph.md) を参照してください。
 
+## SCC Graph
+
+`#include "kyopro/scc_graph.hpp"`
+
+[有向グラフの強連結成分分解](docs/scc_graph.md)。
+
 ## Cycle Detection
 
 ```cpp
