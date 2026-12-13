@@ -394,6 +394,12 @@ ACL の `segtree` に近い形式で、`op`, `e` を渡して使います。
 
 詳しい使い方は [docs/balanced_binary_search_tree.md](docs/balanced_binary_search_tree.md) を参照してください。
 
+## Math
+
+`#include "kyopro/math.hpp"`
+
+[整数の累乗・逆元・中国剰余定理・床関数の和](docs/math.md)。
+
 ## Binomial
 
 ```cpp

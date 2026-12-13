@@ -120,6 +120,7 @@ nav:
       - Run Length Encoding: run_length_encoding.md
   - 数学:
       - Sieve: sieve.md
+      - Math: math.md
       - Binomial: binomial.md
       - Factorial Mod: factorial_mod.md
       - Arbitrary Mod Convolution: arbitrary_mod_convolution.md
@@ -201,6 +202,7 @@ nav:
           - Run Length Encoding: explanations/run_length_encoding.md
       - 数学:
           - Sieve: explanations/sieve.md
+          - Math: explanations/math.md
           - Binomial: explanations/binomial.md
           - Factorial Mod: explanations/factorial_mod.md
           - Arbitrary Mod Convolution: explanations/arbitrary_mod_convolution.md
