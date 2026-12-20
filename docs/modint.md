@@ -1,20 +1,289 @@
 # Modint
 
-[実装の解説](explanations/modint.md) / [実装](https://github.com/sen469/kyopro-library/blob/main/lib/kyopro/modint.hpp)
-
-固定・動的な法での剰余演算。
+[実装の解説](explanations/modint.md) / [実装](https://github.com/sen469/kyopro-library/blob/main/lib/kyopro/modint.hpp) / [ACL 日本語版](atcoder/modint.md)
 
 ```cpp
 #include "kyopro/modint.hpp"
-using mint = kyopro::modint998244353;
-mint a = -2;
-int x = a.pow(4).val(); // 16
-kyopro::modint::set_mod(17);
+using namespace kyopro;
 ```
 
-- `static_modint<M>`: 固定の正整数 M。別名は `modint998244353`, `modint1000000007`。
-- `dynamic_modint<Id>`: ID ごとに `set_mod(m)` で正の法を設定。初期値は 998244353。`modint` は ID −1。法を変更したら値を作り直します。
-- `mod()` は法、`val()` は最小非負剰余。`raw(x)` は 0 ≤ x < mod() の値から生成します。
-- 四則演算・複合代入・単項符号・増減・等値比較に対応。`pow(n)` は非負整数乗、`inv()` は逆元。除数や逆元を取る値は法と互いに素にしてください。
+以下の `ll`、`uint`、`ull` はそれぞれ `long long`、`unsigned int`、`unsigned long long` の略記です。
 
-累乗は O(log(n+2))、除算と逆元は O(log(m+1))、他は O(1)。
+四則演算の結果を自動で法の範囲に収める型です。
+
+多くの問題では `modint998244353`, `modint1000000007`, `modint` のどれかを使えば十分で、以下のように使えます。
+
+```cpp
+#include "kyopro/modint.hpp"
+#include <iostream>
+
+using namespace std;
+using namespace kyopro;
+
+using mint = modint998244353;
+// or: typedef modint998244353 mint;
+
+int main() {
+    // print sum of array (mod 998244353)
+    int n;
+    cin >> n;
+    mint sum = 0;
+    for (int i = 0; i < n; i++) {
+        int x;
+        cin >> x;
+        sum += x;
+    }
+    cout << sum.val() << endl;
+}
+```
+
+法が実行時に決まる場合は、`modint` を使用し以下のように書けます。
+
+```cpp
+#include "kyopro/modint.hpp"
+#include <iostream>
+
+using namespace std;
+using namespace kyopro;
+
+using mint = modint;
+// or: typedef modint mint;
+
+int main() {
+    // print sum of array (input mod)
+    int n, mod;
+    cin >> n >> mod;
+    mint::set_mod(mod);
+    mint sum = 0;
+    for (int i = 0; i < n; i++) {
+        int x;
+        cin >> x;
+        sum += x;
+    }
+    cout << sum.val() << endl;
+}
+```
+
+以下の関数らは、`set_mod` を除き $3$ つともに対して動きます。
+
+## コンストラクタ
+
+```cpp
+(1) modint x;
+(2) modint x(y);
+```
+
+- (1) modintのデフォルトコンストラクタです。$0$ が格納されます。
+- (2) 整数型 `T`(`int, char, ull, bool, ...`) に対するコンストラクタです。`y` のmodを取ってmodintに格納します。
+
+## set_mod
+
+```cpp
+void modint::set_mod(int m)
+```
+
+`dynamic_modint<Id>` の法を設定します。初期値は `998244353` です。計算の前に呼び、法を変更した場合は値を作り直してください。
+
+**制約**
+
+- $1 \leq m \leq 2 \times 10^9 + 1000$
+
+**計算量**
+
+- $O(1)$
+
+## mod
+
+```cpp
+int modint::mod()
+```
+
+modを返します。
+
+## val
+
+```cpp
+int x.val();
+```
+
+`x`に格納されている値を返します。
+
+## 各種演算
+
+```cpp
+-modint;
+
+modint++;
+modint--;
+++modint;
+--modint;
+
+modint + modint;
+modint - modint;
+modint * modint;
+modint / modint;
+
+modint += modint;
+modint -= modint;
+modint *= modint;
+modint /= modint;
+
+modint == modint;
+modint != modint;
+```
+
+が動きます。
+
+```cpp
+modint x = 10;
+1 + x;
+```
+
+も(`modint(1) + x`と自動で解釈されるので)動きます。
+
+```cpp
+modint::set_mod(11);
+modint y = 10;
+int z = 1234;
+y * z;
+```
+
+も`y * modint(z)`と解釈され、動きます。
+
+**制約**
+
+- `a / b`(or `a /= b`)を行なう時、`gcd(b.val(), mod) == 1`
+
+**計算量**
+
+- $O(1)$ (割り算以外)
+- $O(\log \mathrm{mod})$ (割り算)
+
+## pow
+
+```cpp
+modint x.pow(ll n)
+```
+
+$x^n$ を返します。
+
+**制約**
+
+- $0 \le n$
+
+**計算量**
+
+- $O(\log n)$
+
+## inv
+
+```cpp
+modint x.inv()
+```
+
+$xy \equiv 1$ なる $y$ を返します。
+
+**制約**
+
+- `gcd(x.val(), mod) = 1`
+
+**計算量**
+
+- $O(\log \mathrm{mod})$
+
+## raw
+
+```cpp
+modint modint::raw(int x)
+```
+
+`x`に対してmodを取らずに、`modint(x)`を返す。
+
+定数倍高速化のための関数です。
+
+上で述べたように
+
+```cpp
+modint a;
+int i = 100;
+a += i;
+```
+
+は、`i`がmod以上でも動きます。勝手に`i`に対してmodを取るためです。
+
+ですが、たとえば以下のようなコードでは、`i`がmodを超えないことを保証できます。
+
+```cpp
+int main() {
+    modint::set_mod(1000000007);
+    modint a = 1;
+    for (int i = 1; i < 100000; i++) {
+        a += i;
+    }
+}
+```
+
+このような時に、
+
+```cpp
+int main() {
+    modint::set_mod(1000000007);
+    modint a = 1;
+    for (int i = 1; i < 100000; i++) {
+        a += modint::raw(i);
+    }
+}
+```
+
+と書くと、modの回数を減らすことが出来ます。
+
+当然ながら`modint::raw(x)`にmod以上の値を入れたときの挙動は未定義です。
+
+**制約**
+
+- $0 \leq x \lt \mathrm{mod}$
+
+## Tips(other mod)
+
+問題文で他のmod (例: `1000000009`) が与えられる場合、以下のように書けます
+
+```cpp
+using mint = static_modint<1000000009>;
+```
+
+`modint998244353`, `modint1000000007` は、`static_modint<998244353>`, `static_modint<1000000007>`のエイリアスになっています。
+
+```cpp
+using modint998244353 = static_modint<998244353>;
+using modint1000000007 = static_modint<1000000007>;
+```
+
+## Tips(複数mod)
+
+複数種類modを使用したい場合以下のようにできます
+
+```cpp
+using mint0 = dynamic_modint<0>;
+using mint1 = dynamic_modint<1>;
+```
+
+`modint`は、`dynamic_modint<-1>`のエイリアスになっています。
+
+```cpp
+using modint = dynamic_modint<-1>;
+```
+
+## 使用例
+
+```cpp
+#include "kyopro/modint.hpp"
+#include <iostream>
+
+int main() {
+    using mint = kyopro::modint998244353;
+    mint a = -2;
+    std::cout << a.pow(4).val() << '\n'; // 16
+}
+```
+
+[公式ドキュメントの使用例](https://atcoder.github.io/ac-library/production/document_ja/modint.html)
